@@ -1,0 +1,12 @@
+{
+  "temp_min": 45.0,
+  "temp_max": 70.0,
+  "min_pwm_pct": 25,
+  "max_pwm_pct": 100,
+  "pwm_step_pct": 5,
+  "hysteresis": 3.0,
+  "poll_interval": 2.0,
+  "manual_override": false,
+  "manual_pwm_pct": 50,
+  "pwm_frequency_hz": 20
+}
