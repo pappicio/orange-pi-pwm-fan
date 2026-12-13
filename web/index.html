@@ -103,11 +103,61 @@
         <div>
           <label for="pwm_frequency_hz">Frequenza PWM (Hz)</label>
           <select id="pwm_frequency_hz" style="width:100%; background:#0d1117; border:1px solid var(--border); color:var(--text); padding:8px 10px; border-radius:6px; font-size:0.95rem;">
-            <option value="10">10 Hz</option><option value="20">20 Hz</option>
-            <option value="30">30 Hz</option><option value="40">40 Hz</option>
-            <option value="50">50 Hz</option><option value="60">60 Hz</option>
-            <option value="70">70 Hz</option><option value="80">80 Hz</option>
-            <option value="90">90 Hz</option><option value="100">100 Hz</option>
+            <option value="5">5 Hz</option>
+            <option value="10">10 Hz</option>
+            <option value="15">15 Hz</option>
+            <option value="20">20 Hz</option>
+            <option value="25">25 Hz</option>
+            <option value="30">30 Hz</option>
+            <option value="35">35 Hz</option>
+            <option value="40">40 Hz</option>
+            <option value="45">45 Hz</option>
+            <option value="50">50 Hz</option>
+            <option value="55">55 Hz</option>
+            <option value="60">60 Hz</option>
+            <option value="65">65 Hz</option>
+            <option value="70">70 Hz</option>
+            <option value="75">75 Hz</option>
+            <option value="80">80 Hz</option>
+            <option value="85">85 Hz</option>
+            <option value="90">90 Hz</option>
+            <option value="95">95 Hz</option>
+            <option value="100">100 Hz</option>
+          </select>
+        </div>
+        <div>
+          <label for="startup_boost_ms">Boost ventola all'avvio (100%)</label>
+          <select id="startup_boost_ms" style="width:100%; background:#0d1117; border:1px solid var(--border); color:var(--text); padding:8px 10px; border-radius:6px; font-size:0.95rem;">
+            <option value="100">100 ms</option>
+            <option value="200">200 ms</option>
+            <option value="300">300 ms</option>
+            <option value="400">400 ms</option>
+            <option value="500">500 ms</option>
+            <option value="600">600 ms</option>
+            <option value="700">700 ms</option>
+            <option value="800">800 ms</option>
+            <option value="900">900 ms</option>
+            <option value="1000">1000 ms</option>
+            <option value="1100">1100 ms</option>
+            <option value="1200">1200 ms</option>
+            <option value="1300">1300 ms</option>
+            <option value="1400">1400 ms</option>
+            <option value="1500">1500 ms</option>
+            <option value="1600">1600 ms</option>
+            <option value="1700">1700 ms</option>
+            <option value="1800">1800 ms</option>
+            <option value="1900">1900 ms</option>
+            <option value="2000">2000 ms</option>
+            <option value="2100">2100 ms</option>
+            <option value="2200">2200 ms</option>
+            <option value="2300">2300 ms</option>
+            <option value="2400">2400 ms</option>
+            <option value="2500">2500 ms</option>
+            <option value="2600">2600 ms</option>
+            <option value="2700">2700 ms</option>
+            <option value="2800">2800 ms</option>
+            <option value="2900">2900 ms</option>
+            <option value="3000">3000 ms</option>
           </select>
         </div>
       </div>
@@ -206,6 +256,7 @@
           document.getElementById("pwm_step_pct").value = cfg.pwm_step_pct;
           document.getElementById("hysteresis").value = cfg.hysteresis;
           document.getElementById("pwm_frequency_hz").value = cfg.pwm_frequency_hz || 20;
+          document.getElementById("startup_boost_ms").value = cfg.startup_boost_ms || 1000;
           document.getElementById("manual_override").checked = cfg.manual_override;
           document.getElementById("manual_pwm_pct").value = cfg.manual_pwm_pct;
           document.getElementById("manualValLabel").textContent = `${cfg.manual_pwm_pct}%`;
@@ -225,6 +276,7 @@
         pwm_step_pct: parseInt(document.getElementById("pwm_step_pct").value),
         hysteresis: parseFloat(document.getElementById("hysteresis").value),
         pwm_frequency_hz: parseInt(document.getElementById("pwm_frequency_hz").value),
+        startup_boost_ms: parseInt(document.getElementById("startup_boost_ms").value),
         manual_override: document.getElementById("manual_override").checked,
         manual_pwm_pct: parseInt(document.getElementById("manual_pwm_pct").value)
       };
